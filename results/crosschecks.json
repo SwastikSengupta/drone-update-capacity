@@ -1,0 +1,10 @@
+{
+  "relative_area_residual": 8.881784197001252e-16,
+  "slope_error": 1.6929013746391774e-11,
+  "tie_change_percentage_points": 0.09975873015873016,
+  "crossings": 16,
+  "chronological_replays": 16,
+  "grid_rows": 128,
+  "planning_rows": 6,
+  "checks": "passed"
+}
