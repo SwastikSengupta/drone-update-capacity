@@ -32,7 +32,7 @@ def main():
         return
     if not __debug__:
         raise SystemExit('Use standard Python with assertions enabled.')
-    for step in ['reanalyze.py', 'check.py', 'figures.py']:
+    for step in ['reanalyze.py', 'check.py', 'age_audit.py', 'figures.py']:
         print('Running ' + step, flush=True)
         subprocess.run([sys.executable, '-B', str(ROOT / 'code' / step)],
                        cwd=ROOT, check=True)

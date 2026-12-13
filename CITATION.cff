@@ -6,7 +6,7 @@ authors:
   - family-names: Sengupta
     given-names: Swastik
 repository-code: "https://github.com/SwastikSengupta/drone-update-capacity"
-version: 1.0.0
+version: 1.1.0
 keywords:
   - age of information
   - airspace capacity

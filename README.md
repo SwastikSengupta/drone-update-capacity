@@ -1,6 +1,6 @@
 # How Many Drones Can a Shared Network Track?
 
-**Swastik Sengupta** · Research code, data and technical supplement · Version 1.0.0
+**Swastik Sengupta** · Research code, data and technical supplement · Version 1.1.0
 
 [Read the supplement](Supplement.pdf) · [Inspect the fleet estimates](results/curves.csv) · [Compare update budgets](results/planning.csv) · [Check the numerical results](results/crosschecks.json)
 
@@ -48,6 +48,7 @@ The package uses archived simulation summaries. No names, locations or telemetry
 |---|---|---|
 | How do we obtain the bound and the two exponents? | [Derivation](Supplement.pdf) and [numerical checks](code/check.py) | S1–S3 |
 | Which constraint dominates at each rate? | [Selected test fleets](results/regimes.csv) and [all tested fleets](results/all_grid.csv) | S4 |
+| Does the simulated timing law stay uniform? | [Grid diagnostics](results/age_audit.csv) and [independent slot counts](code/age_audit.py) | S4 |
 | How did calibration transfer to other rates? | [Crossings and predictions](results/curves.csv) and [intervals](results/summary.json) | S5 |
 | How sensitive are the estimates to the controller step? | [Additional fine-step records](data/timestep_capacity.json) | S6 |
 | What rate does a target fleet need? | [Total and per-drone rates](results/planning.csv) | S6 |
@@ -60,6 +61,18 @@ The package uses archived simulation summaries. No names, locations or telemetry
 - In the regime tables, `mu` counts updates/s, `N` counts drones, `R` divides mean pair uncertainty by 190 m, and `budget` names the larger term. `AA`, `AS` and `SS` are fractions of unordered pairs across scored ticks using two acceleration bounds, one of each, or two speed bounds. The nearest fleet is the tested size closest to the crossing. The fractions describe all pairs, including distant ones.
 - In the curves table, `screen` is the continuous area limit, `crossing` the estimated simulator threshold, `fit` the controller prediction and `power` the comparison regression. The script enumerates all 1,716 distinct count patterns for the 823,543 ordered bootstrap draws of seven seeds. Fitting uses 6.25, 25, 100 and 400 updates/s. Testing uses 12.5, 50, 200 and 800.
 - [reanalyze.py](code/reanalyze.py) calculates results from the episode summaries. The archived [analysis](original/analysis.json) supplies cross-checks on point estimates. The archived procedure used a sampled bootstrap. Use [results](results) for the enumerated intervals.
+
+### Testing the age assumption
+
+The continuous formula uses a uniform observation within a cycle. The controller reads batches every 0.2 s. The [clock audit](results/age_audit.csv) compares all 128 settings with a continuous cycle at the same fleet size and update rate. The comparison uses the second age moment for position and the fourth for the quadratic prediction model. The latter describes timing even where the speed limit takes over.
+
+| Largest absolute relative change | Position only | With velocity |
+|---|---:|---:|
+| Age moment at the 16 selected settings | 1.37% | 1.86% |
+| Age moment across all 128 settings | 14.37% | 19.36% |
+| Mean protective area across all 128 settings | 0.552% | 0.041% |
+
+The two percentage columns in the CSV are signed relative to the continuous model. The cdf_gap column gives the maximum absolute difference in cumulative probability over normalized age. The area comparison includes the 95 m baseline radius and the switch at eight seconds. It holds fleet size fixed. It does not bound the controller's error.
 
 ### Optional trajectory simulation
 
@@ -81,4 +94,4 @@ pdftoppm -scale-to 2100 -singlefile -png figures/fleet.pdf figures/fleet
 
 ## Attribution
 
-[Citation metadata](CITATION.cff) identifies this software and dataset. Cite the commit you used for a precise snapshot. OpenAI ChatGPT (Codex) assisted with the supplementary text, additional analysis, verification scripts, and graphics. The archived simulator and input data are preserved as supplied.
+[Citation metadata](CITATION.cff) identifies this software and dataset. Cite the commit you used for a precise snapshot. The archived simulator and input data are preserved as supplied.
